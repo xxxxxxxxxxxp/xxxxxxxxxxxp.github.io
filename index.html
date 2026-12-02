@@ -1,39 +1,64 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>my ranting space</title>
-  <style>
-    body {color: darkblue}
-    body {
-      font-family: system-ui, sans-serif;
-      margin: 2rem;
-    }
-  </style>
-</head>
 <body>
-  <h1>LXP</h1>
-  <p>Hola, buenas noches
-  Quiero dormir ahora
-    I wanna eat a lot of food and relax all day but I got Alvls so I guess that's not happening
+
+  <!-- Official website -->
+  <div id="official-page">
+    <h1>Hello I am XP</h1>
+    <p>My life in a nutshell:
+    <ul>
+      <li>
+        NCPS -> TNS -> RGS -> RI
+      </li>
+    </ul>
+    My hobbies: 
+    <ul><li>Gaming</li>
+    <li>MATH :D</li>
+    <li> Bio :D</li>
+    <li> Building robots</li></ul>
   </p>
-  <button> Adios </button>
-  <ul>
-    <li>
-      I love bio :D Like gene related stuff
-    </li>
-    <li>
-      I love doing math (unless it becomes too hard)
-    </li>
-    <li> 
-    I love making robots (still stuck in that June robotics course) </li>
-  </ul>
-  <a href="https://www.youtube.com">I enjoy doomscrolling</a>
-  😍😍😍
+    
+  </div>
+
+  <!-- "Hidden" website -->
+  <div id="joke-page" style="display: none;">
+    <h1>LXP</h1>
+    <p>
+      Hola, buenas noches
+      Quiero dormir ahora
+      I wanna eat a lot of food and relax all day
+      but I got Alvls so I guess that's not happening
+    </p>
+
+    <ul>
+      <li>I love bio :D Like gene related stuff</li>
+      <li>I love doing math (unless it becomes too hard)</li>
+      <li>I love making robots (still stuck in that June robotics course)</li>
+    </ul>
+
+    <a href="https://www.youtube.com">I enjoy doomscrolling</a>
+    😍😍😍
+  </div>
+
+  <!-- Toggle button -->
+  <button id="toggle-page">Switch websites</button>
+
   <script>
-    const button = document.querySelector("button");
-  button.addEventListener("mouseover", () => { document.body.style.background = "lavender" });
+    const officialPage = document.querySelector("#official-page");
+    const jokePage = document.querySelector("#joke-page");
+    const toggleButton = document.querySelector("#toggle-page");
+
+
+    let showingJoke = false;
+
+    toggleButton.addEventListener("click", () => {
+      showingJoke = !showingJoke;
+
+      officialPage.style.display = showingJoke ? "none" : "block";
+      jokePage.style.display = showingJoke ? "block" : "none";
+
+      toggleButton.textContent = showingJoke
+        ? "Return to official website"
+        : "Switch to secret website";
+    });
   </script>
+
 </body>
-</html>
